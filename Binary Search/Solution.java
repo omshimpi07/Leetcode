@@ -28,23 +28,38 @@ public class Solution extends VersionControl {
     public int firstBadVersion(int n) {
         
         
-        int left = 0;
-        int right = n;
-        int ans = n;
+        // int left = 0;
+        // int right = n;
+        // int ans = n;
 
-        while (left <= right) {
+        // while (left <= right) {
 
-            int mid = left + (right - left) / 2;
+        //     int mid = left + (right - left) / 2;
 
-            if (isBadVersion(mid)) {
-                ans = mid;
-                right = mid - 1;
-            } else {
-                left = mid + 1;
+        //     if (isBadVersion(mid)) {
+        //         ans = mid;
+        //         right = mid - 1;
+        //     } else {
+        //         left = mid + 1;
+        //     }
+        // }
+
+        // return ans;
+        int low = 1;
+        int high = n;
+
+        while(low < high){
+
+            int mid = low + (high - low ) / 2;
+
+            if(isBadVersion(mid)){
+                high = mid;
+            }else{
+                low = mid +1;
             }
         }
 
-        return ans;
+        return low;
 
     }
 }
